@@ -11,6 +11,11 @@ Architectural decisions are tracked as Architecture Decision Records in [`docs/a
 - [ADR 0003](docs/adr/0003-connectrpc-and-protobuf-api-contract.md) — ConnectRPC & Protocol Buffers (`buf`) as the API Contract
 - [ADR 0004](docs/adr/0004-async-ai-analysis-worker-and-local-ollama.md) — Async Go Worker Pool, Local Ollama AI & Smart Polling
 - [ADR 0005](docs/adr/0005-react-typescript-frontend-stack.md) — Vite, React, TypeScript & UI Architecture
+- [ADR 0006](docs/adr/0006-design-system-and-v1-ux-enhancements.md) — Signal Studio Design System & v1 Benchmark UX Enhancements
+
+## Development Workflow
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for Gitflow branching (`main` = dev, `release/*` = prod), TDD + functional + Playwright E2E testing requirements, and Git hook setup (`./scripts/install-hooks.sh`).
 
 ## Stack
 

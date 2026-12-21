@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+# 1. Enforce Gitflow branching rules (never commit directly to main)
+BRANCH="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
+
+if [[ "$BRANCH" == "main" ]]; then
+  echo "❌ Direct commits to 'main' are blocked by repository Gitflow rules."
+  echo "   'main' is the integration branch. Create a branch first, e.g.:"
+  echo "     git checkout -b feat/<short-description>"
+  exit 1
+fi
+
+if [[ -n "$BRANCH" ]]; then
+  if [[ ! "$BRANCH" =~ ^(feat|fix|chore|docs|refactor|test|release|hotfix)/.+ ]]; then
+    echo "❌ Branch name '$BRANCH' does not follow Gitflow naming conventions."
+    echo "   Allowed prefixes: feat/, fix/, chore/, docs/, refactor/, test/, release/, hotfix/"
+    exit 1
+  fi
+fi
+
+echo "🔍 Running pre-commit checks on branch '$BRANCH'..."
+
+# 2. Protobuf lint (when buf.yaml exists)
+if [[ -f "$REPO_ROOT/buf.yaml" ]]; then
+  if command -v buf >/dev/null 2>&1; then
+    echo "→ buf lint"
+    buf lint
+  else
+    echo "❌ 'buf.yaml' exists but 'buf' is not installed on PATH."
+    echo "   Install buf (e.g. brew install bufbuild/buf/buf) to lint Protobuf contracts."
+    exit 1
+  fi
+fi
+
+# 3. Backend lint & unit tests (when backend/go.mod exists)
+if [[ -f "$REPO_ROOT/backend/go.mod" ]]; then
+  echo "→ Go formatting check (gofmt)"
+  UNFORMATTED="$(find "$REPO_ROOT/backend" -name '*.go' -not -path '*/gen/*' -exec gofmt -l {} +)"
+  if [[ -n "$UNFORMATTED" ]]; then
+    echo "❌ Unformatted Go files detected. Run 'gofmt -w' on:"
+    echo "$UNFORMATTED"
+    exit 1
+  fi
+
+  echo "→ Go vet"
+  (cd "$REPO_ROOT/backend" && go vet ./...)
+
+  if command -v golangci-lint >/dev/null 2>&1; then
+    echo "→ golangci-lint"
+    (cd "$REPO_ROOT/backend" && golangci-lint run ./...)
+  fi
+
+  echo "→ Go unit tests (go test -race ./...)"
+  (cd "$REPO_ROOT/backend" && go test -race ./...)
+fi
+
+# 4. Frontend lint, typecheck & unit tests (when frontend/package.json exists)
+if [[ -f "$REPO_ROOT/frontend/package.json" ]]; then
+  has_npm_script() {
+    node -e "const pkg = require('$REPO_ROOT/frontend/package.json'); process.exit(pkg.scripts && pkg.scripts['$1'] ? 0 : 1)"
+  }
+
+  if has_npm_script "lint"; then
+    echo "→ Frontend lint"
+    npm --prefix "$REPO_ROOT/frontend" run lint
+  fi
+
+  if has_npm_script "typecheck"; then
+    echo "→ Frontend typecheck"
+    npm --prefix "$REPO_ROOT/frontend" run typecheck
+  elif [[ -f "$REPO_ROOT/frontend/tsconfig.json" ]]; then
+    echo "→ Frontend typecheck (tsc --noEmit)"
+    (cd "$REPO_ROOT/frontend" && npx tsc --noEmit)
+  fi
+
+  if has_npm_script "test:unit"; then
+    echo "→ Frontend unit tests (test:unit)"
+    npm --prefix "$REPO_ROOT/frontend" run test:unit
+  elif has_npm_script "test"; then
+    echo "→ Frontend unit tests"
+    npm --prefix "$REPO_ROOT/frontend" run test -- --run
+  fi
+fi
+
+echo "✅ Pre-commit checks passed."

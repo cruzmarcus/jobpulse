@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Block accidental direct pushes to main; changes must go through a Pull Request.
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [[ "$remote_ref" == "refs/heads/main" ]]; then
+    echo "❌ Direct pushes to 'main' are blocked by repository Gitflow rules."
+    echo "   Push your topic branch and open a Pull Request into 'main' instead."
+    exit 1
+  fi
+done
+
+exit 0

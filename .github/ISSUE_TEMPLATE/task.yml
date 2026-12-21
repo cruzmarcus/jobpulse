@@ -1,0 +1,53 @@
+name: Task / Feature Issue
+description: Structured engineering issue with Overview, Context, Scope, Out of Scope, and Implementation Suggestions.
+labels: ["type:task"]
+body:
+  - type: textarea
+    id: overview
+    attributes:
+      label: Overview
+      description: Short summary of what this issue delivers and why it matters.
+      placeholder: Briefly describe the goal and user-facing or technical outcome.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Background, linked Epic, and relevant ADRs that govern this work.
+      placeholder: |
+        - Parent Epic: #
+        - Related ADRs: ADR 0001, ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Explicit checklist of what IS included in this issue (acceptance criteria).
+      placeholder: |
+        - [ ] Deliverable 1
+        - [ ] Deliverable 2
+    validations:
+      required: true
+
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of Scope
+      description: Explicit boundaries of what will NOT be tackled here to prevent scope creep.
+      placeholder: |
+        - Item deferred to a later issue or phase
+    validations:
+      required: true
+
+  - type: textarea
+    id: implementation_suggestion
+    attributes:
+      label: Suggestion of Implementation
+      description: Recommended architecture, packages, patterns, file paths, and learning notes.
+      placeholder: Outline suggested packages, interfaces, files, and verification steps.
+    validations:
+      required: true

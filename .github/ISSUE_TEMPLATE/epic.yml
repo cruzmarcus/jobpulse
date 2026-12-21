@@ -1,0 +1,44 @@
+name: Epic
+description: Track a milestone or multi-issue vertical initiative.
+title: "[EPIC] "
+labels: ["type:epic"]
+body:
+  - type: textarea
+    id: overview
+    attributes:
+      label: Overview
+      description: High-level goal and expected outcome of this epic.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Motivation, architectural decisions (ADRs), and constraints.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Child issues and milestones included in this epic.
+    validations:
+      required: true
+
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of Scope
+      description: Explicitly excluded features deferred to future phases.
+    validations:
+      required: true
+
+  - type: textarea
+    id: implementation_suggestion
+    attributes:
+      label: Suggestion of Implementation
+      description: Phasing strategy, vertical slices, and cross-cutting guidelines.
+    validations:
+      required: true

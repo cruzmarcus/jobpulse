@@ -11,6 +11,7 @@ import (
 )
 
 const (
+	DefaultAddr              = ":8080"
 	defaultReadHeaderTimeout = 10 * time.Second
 	defaultShutdownTimeout   = 10 * time.Second
 )
@@ -25,7 +26,7 @@ type Config struct {
 // a graceful shutdown.
 func Run(ctx context.Context, cfg Config, logger *slog.Logger) error {
 	if cfg.Addr == "" {
-		cfg.Addr = ":8080"
+		cfg.Addr = DefaultAddr
 	}
 	ln, err := net.Listen("tcp", cfg.Addr)
 	if err != nil {

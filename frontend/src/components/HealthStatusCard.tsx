@@ -13,7 +13,7 @@ export function HealthStatusCard() {
     { retry: false },
   );
 
-  const isServing = data?.status === ServingStatus.SERVING;
+  const isServing = !error && data?.status === ServingStatus.SERVING;
   const checkedAt = data?.timestamp
     ? timestampDate(data.timestamp).toISOString()
     : null;
@@ -34,7 +34,7 @@ export function HealthStatusCard() {
           type="button"
           onClick={() => void refetch()}
           disabled={isFetching}
-          className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-surface-subtle)] hover:text-[var(--color-text-primary)] disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-border-default)] bg-[var(--color-bg-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text-primary)] disabled:opacity-50"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? "animate-spin" : ""}`} />
           Recheck
@@ -56,7 +56,7 @@ export function HealthStatusCard() {
               Connected — Serving
             </Badge>
 
-            <dl className="grid grid-cols-1 gap-2 rounded-[var(--radius-control)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface-subtle)] p-3 text-xs sm:grid-cols-2">
+            <dl className="grid grid-cols-1 gap-2 rounded-[var(--radius-md)] border border-[var(--color-border-default)] bg-[var(--color-bg-subtle)] p-[var(--spacing-md)] text-xs sm:grid-cols-2">
               <div>
                 <dt className="text-[var(--color-text-muted)]">Service</dt>
                 <dd
@@ -85,7 +85,7 @@ export function HealthStatusCard() {
               <AlertCircle className="h-3.5 w-3.5" />
               API Unavailable
             </Badge>
-            <p className="font-mono-tabular text-xs text-[var(--color-fit-low)]">
+            <p className="font-mono-tabular text-xs text-[var(--color-fit-low-fg)]">
               {error instanceof Error
                 ? error.message
                 : "HealthService returned NOT_SERVING"}

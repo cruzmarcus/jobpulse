@@ -1,48 +1,59 @@
 @import "tailwindcss";
 
 @theme {
-  /* Signal Studio — Surface & Chrome Tokens (ADR-0006) */
+  /* Signal Studio — Surface & Chrome Tokens (Figma Page 2 / ADR-0006) */
   --color-bg-rail: #0f172a;
-  --color-bg-rail-hover: #1e293b;
+  --color-bg-rail-active: #1e293b;
   --color-bg-canvas: #f3f5f8;
+  --color-bg-well: #e9eef4;
   --color-bg-surface: #ffffff;
-  --color-bg-surface-subtle: #f8fafc;
+  --color-bg-subtle: #f8fafc;
 
   /* Borders */
-  --color-border-subtle: #dde3ec;
-  --color-border-strong: #cbd5e1;
+  --color-border-default: #dde3ec;
+  --color-border-rail: #1e293b;
 
   /* Typography Colors */
   --color-text-primary: #0f172a;
   --color-text-secondary: #475569;
   --color-text-muted: #64748b;
   --color-text-inverse: #f8fafc;
+  --color-text-inverse-muted: #94a3b8;
 
   /* Brand Accent */
   --color-brand-primary: #2563eb;
   --color-brand-primary-hover: #1d4ed8;
-  --color-brand-primary-subtle: #eff6ff;
+  --color-brand-tint: #eff6ff;
 
   /* Fit Score & Status Semantic Tokens */
-  --color-fit-high: #059669;
+  --color-fit-high-fg: #047857;
   --color-fit-high-bg: #ecfdf5;
-  --color-fit-medium: #d97706;
-  --color-fit-medium-bg: #fffbeb;
-  --color-fit-low: #dc2626;
+  --color-fit-mid-fg: #b45309;
+  --color-fit-mid-bg: #fffbeb;
+  --color-fit-low-fg: #b91c1c;
   --color-fit-low-bg: #fef2f2;
-  --color-fit-analyzing: #6d28d9;
-  --color-fit-analyzing-bg: #f5f3ff;
+  --color-status-analyzing-fg: #6d28d9;
+  --color-status-analyzing-bg: #f5f3ff;
 
   /* Typography Families */
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Spacing & Geometry */
+  /* Spacing Scale (Figma Page 2) */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
   --spacing-rail: 240px;
-  --spacing-card: 16px;
-  --spacing-section: 24px;
-  --radius-card: 8px;
-  --radius-control: 6px;
+
+  /* Border Radius Scale (Figma Page 2) */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 999px;
 }
 
 @layer base {

@@ -17,7 +17,7 @@ import (
 	"github.com/cruzmarcus/jobpulse/backend/gen/jobpulse/v1/jobpulsev1connect"
 )
 
-const ServiceName = "jobpulse-api"
+const serviceName = "jobpulse-api"
 
 type healthHandler struct{}
 
@@ -27,7 +27,7 @@ func (h *healthHandler) Check(
 ) (*connect.Response[jobpulsev1.CheckResponse], error) {
 	return connect.NewResponse(&jobpulsev1.CheckResponse{
 		Status:    jobpulsev1.ServingStatus_SERVING_STATUS_SERVING,
-		Service:   ServiceName,
+		Service:   serviceName,
 		Timestamp: timestamppb.New(time.Now().UTC()),
 	}), nil
 }
@@ -68,7 +68,7 @@ func NewHandler(logger *slog.Logger, allowedOrigins []string) http.Handler {
 		w.WriteHeader(http.StatusOK)
 		_ = json.NewEncoder(w).Encode(map[string]string{
 			"status":  "ok",
-			"service": ServiceName,
+			"service": serviceName,
 		})
 	})
 

@@ -8,7 +8,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] text-[var(--color-text-primary)] shadow-xs",
+        "rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-bg-surface)] text-[var(--color-text-primary)] shadow-xs",
         className,
       )}
       {...props}
@@ -22,7 +22,7 @@ export function CardHeader({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("flex flex-col space-y-1.5 p-[var(--spacing-card)]", className)}
+      className={cn("flex flex-col space-y-1.5 p-[var(--spacing-lg)]", className)}
       {...props}
     />
   );
@@ -49,7 +49,7 @@ export function CardContent({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("p-[var(--spacing-card)] pt-0", className)}
+      className={cn("p-[var(--spacing-lg)] pt-0", className)}
       {...props}
     />
   );

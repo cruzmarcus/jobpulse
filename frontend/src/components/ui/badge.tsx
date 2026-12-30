@@ -3,20 +3,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border px-2.5 py-0.5 text-xs font-medium transition-colors",
+  "inline-flex items-center gap-1.5 rounded-[var(--radius-md)] border px-2.5 py-0.5 text-xs font-medium transition-colors",
   {
     variants: {
       variant: {
         default:
-          "border-transparent bg-[var(--color-brand-primary-subtle)] text-[var(--color-brand-primary)]",
+          "border-transparent bg-[var(--color-brand-tint)] text-[var(--color-brand-primary)]",
         healthy:
-          "border-[var(--color-fit-high)]/25 bg-[var(--color-fit-high-bg)] text-[var(--color-fit-high)]",
+          "border-[var(--color-fit-high-fg)]/25 bg-[var(--color-fit-high-bg)] text-[var(--color-fit-high-fg)]",
         analyzing:
-          "border-[var(--color-fit-analyzing)]/25 bg-[var(--color-fit-analyzing-bg)] text-[var(--color-fit-analyzing)]",
+          "border-[var(--color-status-analyzing-fg)]/25 bg-[var(--color-status-analyzing-bg)] text-[var(--color-status-analyzing-fg)]",
         error:
-          "border-[var(--color-fit-low)]/25 bg-[var(--color-fit-low-bg)] text-[var(--color-fit-low)]",
-        neutral:
-          "border-[var(--color-border-subtle)] bg-[var(--color-bg-surface-subtle)] text-[var(--color-text-secondary)]",
+          "border-[var(--color-fit-low-fg)]/25 bg-[var(--color-fit-low-bg)] text-[var(--color-fit-low-fg)]",
       },
     },
     defaultVariants: {

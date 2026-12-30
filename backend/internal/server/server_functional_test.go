@@ -4,14 +4,12 @@ package server_test
 
 import (
 	"context"
-	"crypto/tls"
 	"net"
 	"net/http"
 	"testing"
 	"time"
 
 	"connectrpc.com/connect"
-	"golang.org/x/net/http2"
 
 	jobpulsev1 "github.com/cruzmarcus/jobpulse/backend/gen/jobpulse/v1"
 	"github.com/cruzmarcus/jobpulse/backend/gen/jobpulse/v1/jobpulsev1connect"
@@ -37,14 +35,12 @@ func TestFunctionalH2CGRPCAndGracefulShutdown(t *testing.T) {
 
 	baseURL := "http://" + ln.Addr().String()
 
-	// Use cleartext HTTP/2 (h2c) + standard gRPC protocol to verify grpcurl --plaintext compatibility.
+	// Use stdlib cleartext HTTP/2 (h2c) + standard gRPC protocol to verify grpcurl --plaintext compatibility.
+	clientProtocols := new(http.Protocols)
+	clientProtocols.SetUnencryptedHTTP2(true)
 	h2cClient := &http.Client{
-		Transport: &http2.Transport{
-			AllowHTTP: true,
-			DialTLSContext: func(ctx context.Context, network, addr string, _ *tls.Config) (net.Conn, error) {
-				var d net.Dialer
-				return d.DialContext(ctx, network, addr)
-			},
+		Transport: &http.Transport{
+			Protocols: clientProtocols,
 		},
 		Timeout: 5 * time.Second,
 	}

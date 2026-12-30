@@ -18,7 +18,7 @@ func main() {
 	defer stop()
 
 	cfg := server.Config{
-		Addr:           envOrDefault("API_ADDR", ":8080"),
+		Addr:           strings.TrimSpace(os.Getenv("API_ADDR")),
 		AllowedOrigins: splitCSV(envOrDefault("CORS_ALLOWED_ORIGINS", "http://localhost:5173")),
 	}
 

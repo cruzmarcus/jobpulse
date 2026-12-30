@@ -8,7 +8,7 @@ Verify installed tools anytime with `make check-tools`:
 
 | Tool | Purpose | Install (macOS / Homebrew) |
 | --- | --- | --- |
-| **Go** (`>= 1.24`) | Backend API, ConnectRPC handlers, worker pool | `brew install go` |
+| **Go** (`>= 1.26`) | Backend API, ConnectRPC handlers, worker pool | `brew install go` |
 | **Node.js & npm** (`>= 20`) | React + TypeScript frontend, Vitest, Playwright | `brew install node` |
 | **Docker & Docker Compose** | Local PostgreSQL 16 database | Docker Desktop / OrbStack |
 | **Buf** | Protobuf linting (`buf lint`) & Go/TS codegen (`buf generate`) | `brew install bufbuild/buf/buf` |

@@ -1,6 +1,47 @@
 # jobpulse
 
-A personal, zero-cost job application tracker and AI fit-scoring platform built with **Go**, **ConnectRPC + Protocol Buffers**, **PostgreSQL**, and **React + TypeScript**.
+A personal, zero-cost (`$0`) job application tracker and AI fit-scoring platform built with **Go**, **ConnectRPC + Protocol Buffers**, **PostgreSQL**, **local Ollama**, and **React + TypeScript**.
+
+## Prerequisites
+
+Verify installed tools anytime with `make check-tools`:
+
+| Tool | Purpose | Install (macOS / Homebrew) |
+| --- | --- | --- |
+| **Go** (`>= 1.24`) | Backend API, ConnectRPC handlers, worker pool | `brew install go` |
+| **Node.js & npm** (`>= 20`) | React + TypeScript frontend, Vitest, Playwright | `brew install node` |
+| **Docker & Docker Compose** | Local PostgreSQL 16 database | Docker Desktop / OrbStack |
+| **Buf** | Protobuf linting (`buf lint`) & Go/TS codegen (`buf generate`) | `brew install bufbuild/buf/buf` |
+| **sqlc** | Type-safe SQL → Go codegen (Slice 1+) | `brew install sqlc` |
+| **goose** | SQL database migrations (Slice 1+) | `brew install goose` |
+| **Ollama** | Local zero-cost LLM fit analysis (Slice 3+) | `brew install ollama` |
+| **golangci-lint** *(optional)* | Extra Go static analysis in pre-commit & CI | `brew install golangci-lint` |
+
+## Quickstart
+
+```bash
+# 1. Install repository Git hooks (once per clone)
+./scripts/install-hooks.sh
+
+# 2. Copy local environment defaults
+cp .env.example .env
+
+# 3. Install frontend dependencies & generate Protobuf Go/TS bindings
+npm --prefix frontend install
+make generate
+
+# 4. Start PostgreSQL 16
+make up
+
+# 5. Run backend (:8080) and frontend (:5173) in separate terminals
+make run-backend
+make run-frontend
+```
+
+Verify connectivity:
+- HTTP probe: `curl http://localhost:8080/health`
+- ConnectRPC JSON: `curl -X POST http://localhost:8080/jobpulse.v1.HealthService/Check -H 'Content-Type: application/json' -d '{}'`
+- Frontend UI: open `http://localhost:5173`
 
 ## Architecture
 
@@ -22,4 +63,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for Gitflow branching (`main` = dev, `rel
 - **Backend:** Go, `connect-go`, `chi`, `pgx/v5`, `sqlc`, `goose`, `slog`, local Ollama (`AIAnalyzer` interface), goroutine worker pool
 - **API Contract:** Protocol Buffers (`proto3`) + Buf CLI
 - **Frontend:** Vite, React, TypeScript (strict), Tailwind CSS, `shadcn/ui`, TanStack Query (`@connectrpc/connect-query`), `@dnd-kit`
-- **Database:** PostgreSQL (Docker Compose locally)
+- **Database:** PostgreSQL 16 (Docker Compose locally)

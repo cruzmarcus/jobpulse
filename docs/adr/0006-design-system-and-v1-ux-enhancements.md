@@ -8,7 +8,7 @@ Before scaffolding the React + TypeScript frontend (`Issue #11`, `Issue #15`, `I
 
 ## Decision
 1. **Lock "Signal Studio" as the v1 Design System in Figma** (`https://www.figma.com/design/mhBeQ36FIFlkJYzHbz2HQ7`):
-   - **Visual System:** Dark slate command rail (`#0F172A`) paired with a crisp high-contrast light workspace (`#F3F5F8`), pure white hairline-bordered cards (`#FFFFFF` / `#DDE3EC`), Cobalt Blue primary accent (`#2563EB`), and semantic fit-score signals (Emerald `#059669`, Amber `#D97706`, Crimson `#DC2626`, Violet `#6D28D9` for async analyzing).
+   - **Visual System:** Dark slate command rail (`#0F172A`) paired with a crisp high-contrast light workspace (`#F3F5F8`), pure white hairline-bordered cards (`#FFFFFF` / `#DDE3EC`), Cobalt Blue primary accent (`#2563EB`), and semantic fit-score signals (Emerald `#047857`, Amber `#B45309`, Crimson `#B91C1C`, Violet `#6D28D9` for async analyzing).
    - **Typography & Geometry:** `Inter` (UI) + `JetBrains Mono` (tabular scores, compensation, counts, keyboard hints), sharp `8px` card radius and `6px` control radius.
    - **Single Theme First (Semantic Tokens):** Ship v1 in one theme while authoring all Figma Variables (`Primitives`, `Color`, `Spacing`, `Radius`) with `var(--...)` Web CSS syntax so a Dark Mode override can be added later in a single CSS block.
 2. **Adopt 4 High-ROI Benchmark UX Enhancements in v1 (zero extra cost or infra):**

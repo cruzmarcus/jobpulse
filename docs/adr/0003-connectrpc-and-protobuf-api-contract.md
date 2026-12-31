@@ -11,7 +11,7 @@ We want to explore **gRPC and Protocol Buffers** in a real, practical way while 
 
 1. **Schema-first RPC contracts** defined in `proto/jobpulse/v1/*.proto` (`proto3`) and managed with **Buf** (`buf lint`, `buf generate`).
 2. **Protocol & Libraries:** **ConnectRPC**:
-   - **Backend:** `connectrpc.com/connect` (`connect-go`) handlers mounted on `chi` / stdlib `net/http` with `golang.org/x/net/http2/h2c` (enabling HTTP/2 gRPC locally without TLS).
+   - **Backend:** `connectrpc.com/connect` (`connect-go`) handlers mounted on `chi` / stdlib `net/http` using Go stdlib `http.Protocols` (`SetHTTP1(true)` + `SetUnencryptedHTTP2(true)`) for cleartext HTTP/2 (`h2c`) locally without TLS or the deprecated `golang.org/x/net/http2/h2c` package.
    - **Frontend:** `@connectrpc/connect`, `@connectrpc/connect-web`, and `@connectrpc/connect-query` integrated directly with TanStack Query.
 3. **Observability & Middleware:** Use `log/slog` with Connect interceptors for structured RPC logging and mapping domain errors to standard gRPC/Connect status codes (`NotFound`, `InvalidArgument`, `Internal`, etc.).
 4. **Health Check:** Keep a lightweight HTTP `GET /health` route alongside ConnectRPC handlers for container/free-tier platform probes.

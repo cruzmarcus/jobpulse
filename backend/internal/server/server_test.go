@@ -5,8 +5,10 @@ import (
 	"encoding/json"
 	"io"
 	"log/slog"
+	"net"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"connectrpc.com/connect"
@@ -119,5 +121,40 @@ func TestCORSAllowsConfiguredOrigins(t *testing.T) {
 				t.Errorf("Access-Control-Allow-Origin = %q, want %q", got, tc.wantAllowOrigin)
 			}
 		})
+	}
+}
+
+func TestRunBindsAndShutsDownGracefully(t *testing.T) {
+	t.Parallel()
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	err := server.Run(ctx, server.Config{
+		Addr:           "127.0.0.1:0",
+		AllowedOrigins: []string{server.DefaultAllowedOrigin},
+	}, newTestLogger())
+	if err != nil {
+		t.Fatalf("server.Run returned unexpected error: %v", err)
+	}
+}
+
+func TestRunReturnsErrorWhenPortOccupied(t *testing.T) {
+	t.Parallel()
+
+	occupied, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatalf("listen occupied port: %v", err)
+	}
+	t.Cleanup(func() { _ = occupied.Close() })
+
+	err = server.Run(context.Background(), server.Config{
+		Addr: occupied.Addr().String(),
+	}, newTestLogger())
+	if err == nil {
+		t.Fatal("expected server.Run to fail when address is already in use")
+	}
+	if !strings.Contains(err.Error(), "listen") {
+		t.Errorf("expected wrapped listen error, got: %v", err)
 	}
 }

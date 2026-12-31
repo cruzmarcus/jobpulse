@@ -12,7 +12,7 @@ test("displays live HealthService.Check status from Go ConnectRPC server with Si
   const initialTimestamp = (await page.getByTestId("health-timestamp").textContent()) ?? "";
   expect(initialTimestamp).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/);
 
-  // Verify Signal Studio Figma Page 2 tokens are active in the rendered document.
+  // Verify Signal Studio Figma Page 2 tokens and shadcn/ui semantic bridges are active.
   const tokens = await page.evaluate(() => {
     const styles = getComputedStyle(document.documentElement);
     return {
@@ -21,6 +21,9 @@ test("displays live HealthService.Check status from Go ConnectRPC server with Si
       brand: styles.getPropertyValue("--color-brand-primary").trim().toLowerCase(),
       fitHighFg: styles.getPropertyValue("--color-fit-high-fg").trim().toLowerCase(),
       radiusLg: styles.getPropertyValue("--radius-lg").trim().toLowerCase(),
+      shadcnBackground: styles.getPropertyValue("--background").trim().toLowerCase(),
+      shadcnPrimary: styles.getPropertyValue("--primary").trim().toLowerCase(),
+      shadcnBorder: styles.getPropertyValue("--border").trim().toLowerCase(),
     };
   });
   expect(tokens).toEqual({
@@ -29,6 +32,9 @@ test("displays live HealthService.Check status from Go ConnectRPC server with Si
     brand: "#2563eb",
     fitHighFg: "#047857",
     radiusLg: "8px",
+    shadcnBackground: "#f3f5f8",
+    shadcnPrimary: "#2563eb",
+    shadcnBorder: "#dde3ec",
   });
 
   // Trigger a live Recheck RPC and verify the network call succeeds and refreshes the timestamp.

@@ -9,11 +9,11 @@ const badgeVariants = cva(
       variant: {
         default:
           "border-transparent bg-[var(--color-brand-tint)] text-[var(--color-brand-primary)]",
-        healthy:
+        success:
           "border-[var(--color-fit-high-fg)]/25 bg-[var(--color-fit-high-bg)] text-[var(--color-fit-high-fg)]",
-        analyzing:
+        pending:
           "border-[var(--color-status-analyzing-fg)]/25 bg-[var(--color-status-analyzing-bg)] text-[var(--color-status-analyzing-fg)]",
-        error:
+        destructive:
           "border-[var(--color-fit-low-fg)]/25 bg-[var(--color-fit-low-bg)] text-[var(--color-fit-low-fg)]",
       },
     },

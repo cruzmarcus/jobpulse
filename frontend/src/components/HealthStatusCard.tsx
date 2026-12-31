@@ -43,7 +43,7 @@ export function HealthStatusCard() {
 
       <CardContent className="space-y-3">
         {isPending && (
-          <Badge variant="analyzing" data-testid="health-status-badge">
+          <Badge variant="pending" data-testid="health-status-badge">
             <Activity className="h-3.5 w-3.5 animate-pulse" />
             Checking API...
           </Badge>
@@ -51,7 +51,7 @@ export function HealthStatusCard() {
 
         {!isPending && isServing && (
           <div className="space-y-3">
-            <Badge variant="healthy" data-testid="health-status-badge">
+            <Badge variant="success" data-testid="health-status-badge">
               <CheckCircle2 className="h-3.5 w-3.5" />
               Connected — Serving
             </Badge>
@@ -81,7 +81,7 @@ export function HealthStatusCard() {
 
         {!isPending && !isServing && (
           <div className="space-y-2">
-            <Badge variant="error" data-testid="health-status-badge">
+            <Badge variant="destructive" data-testid="health-status-badge">
               <AlertCircle className="h-3.5 w-3.5" />
               API Unavailable
             </Badge>

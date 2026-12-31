@@ -20,6 +20,7 @@ const (
 type Config struct {
 	Addr           string
 	AllowedOrigins []string
+	LogLevel       slog.Level
 }
 
 // Run binds cfg.Addr and serves requests until ctx is cancelled, then performs
